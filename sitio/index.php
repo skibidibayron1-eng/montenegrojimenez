@@ -1,26 +1,31 @@
-<?php
-    $BDProductos = array(
-       array(1, 2, 3, 4, 5),
-       array("Blusa", "Lentes", "Playera", "Pantalon","Vestido"),
-       array(100, 350, 200, 420, 250),
-       array("Dama", "Caballero", "Caballero", "Dama", "Dama")
-    );
-    $iProductos = 5; //Indica el no. de Productos
+ <?php
+  $BDProductos = array(0,"CERO",0,"");
+ $i=0; $iProductos=1; 
+ $filas=file('archivo.txt'); 
+ 
+ foreach($filas as $value){
+    list($id, $producto, $precio, $categoria) = explode(",", $value);
+    array_push($BDProductos, $id);
+    array_push($BDProductos, $producto);
+    array_push($BDProductos, $precio);
+    array_push($BDProductos, $categoria);
+    $iProductos++;
+  }
 
-    $BDAlmacen = array(
+   $BDAlmacen = array(
        array(1, 2, 3, 4, 5),
        array(0, 10, 5, 15, 3)
-    );
+   );
 
-    $iAlmacen = 2; //El no. de Existencias
+   $iAlmacen = 2; //El no, de Existencias
 
-    $BDAlmacen = array(
-       array(2, 3), //El ID del Producto
+   $BDventas = array(
+       array(2, 3), //El ID del Productos
        array(2, 1), //La cantidad
-       array(700, 200) //El Monto
-    );
+       array(700, 200), //El monto
+   );
 
-    $iVentas = 2;
+   $iVentas = 2;
 ?>
 
 <!DOCTYPE html>
@@ -29,8 +34,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="Software Punto de Venta" content="">
-    <meta name="Carolina Salazar, Dante Hidalgo" content="">
-    <title>Inicio | X-Shopper</title>
+    <meta name="Jovany y Jafet" content="">
+    <title>Inicio |JJ-Shopper</title>
     <link href="css/bootstrap.min.css" rel="stylesheet">
     <link href="css/font-awesome.min.css" rel="stylesheet">
     <link href="css/prettyPhoto.css" rel="stylesheet">
@@ -58,7 +63,7 @@
 						<div class="contactinfo">
 							<ul class="nav nav-pills">
 								<li><a href="#"><i class="fa fa-phone"></i> +52 618 1200 776</a></li>
-								<li><a href="#"><i class="fa fa-envelope"></i> xshoppersupport@gmail.com</a></li>
+								<li><a href="#"><i class="fa fa-envelope"></i> skibidibayron@gmail.com</a></li>
 							</ul>
 						</div>
 					</div>
@@ -74,14 +79,16 @@
 				<div class="row">
 					<div class="col-sm-4">
 						<div class="logo pull-left">
-							<a href="index.php"><img src="images/home/logoxshopper.png" alt="" width="339" height="139" /></a>
-		<H3>Proyecto de: Dante Alejandro y Fernanda Crolina</H3>
-		<H4>3ero Programacion Vesp</H4>
-						</div>						
+						    <a href="index.php"><img src="images/home/logo.png" alt="" /></a>
+				<H1>Proyecto de: Jovany y Jafet </H1>
+				<H2>3ro programacion Vesp<H2>
+                       </div>      
 					</div>
 					<div class="col-sm-8">
 						<div class="shop-menu pull-right">
 							<ul class="nav navbar-nav">
+							<li a href="agregarproductos.php"target="-blank"	
+							<i class="fa fa-plus"></i>agregar</a></li>
 								<li><a href="checkout.php"><i class="fa fa-crosshairs"></i> Pagar</a></li>
 								<li><a href="cart.php"><i class="fa fa-shopping-cart"></i> Carrito</a></li>
 								<li><a href="login.php"><i class="fa fa-lock"></i> Login</a></li>
@@ -109,11 +116,16 @@
 								<li><a href="index.php" class="active">Inicio</a></li>
 								<li class="dropdown"><a href="#">Comprar<i class="fa fa-angle-down"></i></a>
                                     <ul role="menu" class="sub-menu">
-                                        <li><a href="shop.php">Productos</a></li>				
-										<li><a href="checkout.php">Pagar</a></li> 
-										<li><a href="cart.php">Carrito</a></li> 
-										<li><a href="login.php">Login</a></li> 
-                                    </ul>
+   
+                                       <li><a href="shop.php">Productos</a></li>				
+	
+									<li><a href="checkout.php">Pagar</a></li> 
+	
+									<li><a href="cart.php">Carrito</a></li> 
+	
+									<li><a href="login.php">Login</a></li> 
+   
+                                   </ul>
                                 </li> 
 							</ul>
 						</div>
@@ -174,7 +186,8 @@
 						<div class="panel-group category-products" id="accordian"><!--category-productsr-->
 							<div class="panel panel-default">
 								<div class="panel-heading">
-									<h4 class="panel-title"><a href="#">Categoría 1</a></h4>
+									<h4 class="panel-title"><a href="#">Damas</a></h4>
+									<h4 class="panel-title"><a href="#">Caballeros</a></h4>
 								</div>
 							</div>
 						</div><!--/category-products-->
@@ -189,30 +202,35 @@
 				<div class="col-sm-9 padding-right">
 					<div class="features_items"><!--features_items-->
 						<h2 class="title text-center">Catálogo de Productos</h2>
-                    <?php
-            for ($i=0; $i < $iProductos; $i++){
-                    ?>
+						<?php
+						$n=4;
+ for ($i=1; $i < $iProductos; $i++){
+                        ?>
 						<div class="col-sm-4">
 							<div class="product-image-wrapper">
 								<div class="single-products">
 										<div class="productinfo text-center">
-								<?php $img = $BDProductos[0][$i];?>
-											<img src="images/home/<?php echo $img; ?>.jpg" alt="" width="210" height="180"/>
-											<h2><?php echo $BDProductos[2][$i];?></h2>
-											<p><?php echo $BDProductos[1][$i];?></p>
+
+											<?php
+											    $img = $BDProductos[$n];?>	
+
+										<img src="images/home/<?php echo $img; ?>.jpg" alt="" width="210" height="180"/>
+											 <h2> <?php echo $BDProductos[$n+2]; ?>	 </h2>
+											 <p> <?php echo $BDProductos[$n+1];	?>	 </p>							
+					 	
 											<a href="#" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Agregar al Carrito</a>
 										</div>
 										<div class="product-overlay">
 											<div class="overlay-content">
-												<h2>$56</h2>
-												<p>Producto 1</p>
+												<h2> <?php echo $BDProductos[$n+2]; ?> </h2>
+												<p> <?php echo $BDProductos[$n+1]; ?> </p>
 												<a href="#" class="btn btn-default add-to-cart"><i class="fa fa-shopping-cart"></i>Agregar al Carrito</a>
 											</div>
 										</div>
 								</div>								
 							</div>
 						</div>
-					<?php } ?>
+						<?php } ?>
 					</div><!--features_items-->
 					
 					
